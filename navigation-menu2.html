@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Navigation Menu</title>
+    <style>
+       body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c5364, #203a43, #0f2027);
+            margin: 0;
+        }
+
+        .navigation {
+            position: relative;
+            width: 400px;
+            height: 70px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .navigation ul {
+            display: flex;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        .navigation li {
+            list-style: none;
+            flex: 1;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .navigation li a {
+            display: block;
+            padding: 20px;
+            font-size: 20px;
+            color: #555;
+            transition: 0.3s;
+        }
+        .indicator {
+            position: absolute;
+            width: 100px;
+            height: 70px;
+            background: #2196f3;
+            top: 0;
+            left: 0;
+            border-radius: 12px;
+            transition: 0.3s;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="navigation">
+        <div class="indicator"></div>
+        <ul>
+            <li class="active"><a href="#">🏠</a></li>
+            <li><a href="#">👤</a></li>
+            <li><a href="#">📷</a></li>
+            <li><a href="#">⚙️</a></li>
+        </ul>
+    </div>
+    <script>
+        const list = document.querySelectorAll(".navigation li");
+        const indicator = document.querySelector(".indicator");
+
+        list.forEach((item, index) => {
+            item.addEventListener("click", () => {
+                indicator.style.left = `${index * 100}px`;
+            });
+        });
+    </script>
+</body>
+</html>
